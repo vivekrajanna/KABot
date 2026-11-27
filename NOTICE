@@ -1,0 +1,11 @@
+KA Bot
+Copyright 2026 KA Bot Contributors
+
+This product includes software licensed under the Apache License 2.0.
+
+Third-Party Model Weights Notice:
+This repository does not redistribute OCRia-nano-1 model weights. When
+fetched via `lit models pull ocria-nano`, those weights are governed
+separately by LlamaIndex's OCRia-nano-1 Model License, installed alongside
+the weights as `LICENSE`. ONNX Runtime binaries downloaded alongside
+OCRia-nano-1 are licensed under the MIT License (Microsoft).

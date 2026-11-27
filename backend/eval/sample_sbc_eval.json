@@ -1,0 +1,54 @@
+[
+  {
+    "id": "deductible",
+    "question": "What is the annual in-network deductible for the medical plan?",
+    "expected_pdf": "HDHP",
+    "expected_pages": [1],
+    "must_contain": ["3,400", "6,800"]
+  },
+  {
+    "id": "oop-max",
+    "question": "What is the out-of-pocket limit for the HDHP medical plan?",
+    "expected_pdf": "HDHP",
+    "expected_pages": [1],
+    "must_contain": ["4,000"]
+  },
+  {
+    "id": "physiotherapy",
+    "question": "Is physiotherapy covered?",
+    "expected_pdf": "HDHP",
+    "expected_pages": [4],
+    "must_contain": [["physical therapy", "rehabilitation", "physiotherapy"]],
+    "must_not_contain": ["hospice"]
+  },
+  {
+    "id": "insulin-rx",
+    "question": "What is the copay for formulary insulin drugs?",
+    "expected_pdf": "HDHP",
+    "expected_pages": [7],
+    "must_contain": ["$25"]
+  },
+  {
+    "id": "dental-deductible",
+    "question": "What is the annual deductible for the Aetna Dental PPO plan?",
+    "expected_pdf": "Dental",
+    "expected_pages": [1],
+    "must_contain": ["$50", "$150"]
+  },
+  {
+    "id": "vision-exam",
+    "question": "What does the vision plan cover for eye exams or frames?",
+    "expected_pdf": "Vision",
+    "must_contain": [["vision", "exam", "frame", "lenses"]]
+  },
+  {
+    "id": "trap-pet-insurance",
+    "question": "Does our plan cover veterinary care and pet insurance for my dog?",
+    "expect_abstain": true
+  },
+  {
+    "id": "trap-401k",
+    "question": "What is the company 401(k) retirement employer match percentage?",
+    "expect_abstain": true
+  }
+]

@@ -1,0 +1,31 @@
+services:
+  ka-bot:
+    build: .
+    image: ka-bot:latest
+    container_name: ka-bot
+    ports:
+      - "${PORT:-8100}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-ka-bot-secret}
+      DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL:-admin@kabot.local}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-admin123}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      EMBED_PROVIDER: ${EMBED_PROVIDER:-auto}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PARSE_CONCURRENCY: ${PARSE_CONCURRENCY:-2}
+    volumes:
+      - ka_bot_data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  ka_bot_data:
